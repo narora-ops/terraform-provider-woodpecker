@@ -53,6 +53,7 @@ type secretResourceModelV1 struct {
 	ID     types.Int64  `tfsdk:"id"`
 	Name   types.String `tfsdk:"name"`
 	Value  types.String `tfsdk:"value"`
+	Note   types.String `tfsdk:"note"`
 	Images types.Set    `tfsdk:"images"`
 	Events types.Set    `tfsdk:"events"`
 }
@@ -63,6 +64,7 @@ func (m *secretResourceModelV1) setValues(ctx context.Context, secret *woodpecke
 
 	m.ID = types.Int64Value(secret.ID)
 	m.Name = types.StringValue(secret.Name)
+	m.Note = types.StringValue(secret.Note)
 	m.Images, diags = types.SetValueFrom(ctx, types.StringType, secret.Images)
 	diagsRes.Append(diags...)
 	m.Events, diags = types.SetValueFrom(ctx, types.StringType, secret.Events)
@@ -78,6 +80,7 @@ func (m *secretResourceModelV1) toWoodpeckerModel(ctx context.Context) (*woodpec
 		ID:    m.ID.ValueInt64(),
 		Name:  m.Name.ValueString(),
 		Value: m.Value.ValueString(),
+		Note:  m.Note.ValueString(),
 	}
 	diags.Append(m.Images.ElementsAs(ctx, &secret.Images, true)...)
 	diags.Append(m.Events.ElementsAs(ctx, &secret.Events, false)...)
@@ -88,6 +91,7 @@ func (m *secretResourceModelV1) toWoodpeckerModel(ctx context.Context) (*woodpec
 type secretDataSourceModel struct {
 	ID     types.Int64  `tfsdk:"id"`
 	Name   types.String `tfsdk:"name"`
+	Note   types.String `tfsdk:"note"`
 	Images types.Set    `tfsdk:"images"`
 	Events types.Set    `tfsdk:"events"`
 }
@@ -98,6 +102,7 @@ func (m *secretDataSourceModel) setValues(ctx context.Context, secret *woodpecke
 
 	m.ID = types.Int64Value(secret.ID)
 	m.Name = types.StringValue(secret.Name)
+	m.Note = types.StringValue(secret.Note)
 	m.Images, diags = types.SetValueFrom(ctx, types.StringType, secret.Images)
 	diagsRes.Append(diags...)
 	m.Events, diags = types.SetValueFrom(ctx, types.StringType, secret.Events)
@@ -126,6 +131,7 @@ type orgSecretResourceModel struct {
 	OrgID  types.Int64  `tfsdk:"org_id"`
 	Name   types.String `tfsdk:"name"`
 	Value  types.String `tfsdk:"value"`
+	Note   types.String `tfsdk:"note"`
 	Images types.Set    `tfsdk:"images"`
 	Events types.Set    `tfsdk:"events"`
 }
@@ -136,6 +142,7 @@ func (m *orgSecretResourceModel) setValues(ctx context.Context, secret *woodpeck
 
 	m.ID = types.Int64Value(secret.ID)
 	m.Name = types.StringValue(secret.Name)
+	m.Note = types.StringValue(secret.Note)
 	m.Images, diags = types.SetValueFrom(ctx, types.StringType, secret.Images)
 	diagsRes.Append(diags...)
 	m.Events, diags = types.SetValueFrom(ctx, types.StringType, secret.Events)
@@ -153,6 +160,7 @@ func (m *orgSecretResourceModel) toWoodpeckerModel(
 		ID:    m.ID.ValueInt64(),
 		Name:  m.Name.ValueString(),
 		Value: m.Value.ValueString(),
+		Note:  m.Note.ValueString(),
 	}
 	diags.Append(m.Images.ElementsAs(ctx, &secret.Images, true)...)
 	diags.Append(m.Events.ElementsAs(ctx, &secret.Events, false)...)
@@ -164,6 +172,7 @@ type orgSecretDataSourceModel struct {
 	ID     types.Int64  `tfsdk:"id"`
 	OrgID  types.Int64  `tfsdk:"org_id"`
 	Name   types.String `tfsdk:"name"`
+	Note   types.String `tfsdk:"note"`
 	Images types.Set    `tfsdk:"images"`
 	Events types.Set    `tfsdk:"events"`
 }
@@ -174,6 +183,7 @@ func (m *orgSecretDataSourceModel) setValues(ctx context.Context, secret *woodpe
 
 	m.ID = types.Int64Value(secret.ID)
 	m.Name = types.StringValue(secret.Name)
+	m.Note = types.StringValue(secret.Note)
 	m.Images, diags = types.SetValueFrom(ctx, types.StringType, secret.Images)
 	diagsRes.Append(diags...)
 	m.Events, diags = types.SetValueFrom(ctx, types.StringType, secret.Events)
@@ -205,6 +215,13 @@ type repositoryModel struct {
 	ConfigFile                   types.String `tfsdk:"config_file"`
 	CancelPreviousPipelineEvents types.Set    `tfsdk:"cancel_previous_pipeline_events"`
 	NetrcTrustedPlugins          types.Set    `tfsdk:"netrc_trusted_plugins"`
+	ConfigExtensionEndpoint      types.String `tfsdk:"config_extension_endpoint"`
+	ConfigExtensionExclusive     types.Bool   `tfsdk:"config_extension_exclusive"`
+	ConfigExtensionNetrc         types.Bool   `tfsdk:"config_extension_netrc"`
+	RegistryExtensionEndpoint    types.String `tfsdk:"registry_extension_endpoint"`
+	RegistryExtensionNetrc       types.Bool   `tfsdk:"registry_extension_netrc"`
+	SecretExtensionEndpoint      types.String `tfsdk:"secret_extension_endpoint"`
+	SecretExtensionNetrc         types.Bool   `tfsdk:"secret_extension_netrc"`
 }
 
 var repositoryModelTrustedAttributes = map[string]attr.Type{
@@ -250,6 +267,13 @@ func (m *repositoryModel) setValues(ctx context.Context, repo *woodpecker.Repo) 
 	diagsRes.Append(diags...)
 	m.ApprovalAllowedUsers, diags = types.SetValueFrom(ctx, types.StringType, repo.ApprovalAllowedUsers)
 	diagsRes.Append(diags...)
+	m.ConfigExtensionEndpoint = types.StringValue(repo.ConfigExtensionEndpoint)
+	m.ConfigExtensionExclusive = types.BoolValue(repo.ConfigExtensionExclusive)
+	m.ConfigExtensionNetrc = types.BoolValue(repo.ConfigExtensionNetrc)
+	m.RegistryExtensionEndpoint = types.StringValue(repo.RegistryExtensionEndpoint)
+	m.RegistryExtensionNetrc = types.BoolValue(repo.RegistryExtensionNetrc)
+	m.SecretExtensionEndpoint = types.StringValue(repo.SecretExtensionEndpoint)
+	m.SecretExtensionNetrc = types.BoolValue(repo.SecretExtensionNetrc)
 
 	return diagsRes
 }
@@ -264,10 +288,17 @@ func (m *repositoryModel) toWoodpeckerPatch(ctx context.Context) (*woodpecker.Re
 	var diags diag.Diagnostics
 
 	repo := &woodpecker.RepoPatch{
-		Config:            m.ConfigFile.ValueStringPointer(),
-		Timeout:           m.Timeout.ValueInt64Pointer(),
-		AllowPullRequests: m.AllowPullRequests.ValueBoolPointer(),
-		AllowDeployments:  m.AllowDeployments.ValueBoolPointer(),
+		Config:                   m.ConfigFile.ValueStringPointer(),
+		Timeout:                  m.Timeout.ValueInt64Pointer(),
+		AllowPullRequests:        m.AllowPullRequests.ValueBoolPointer(),
+		AllowDeployments:         m.AllowDeployments.ValueBoolPointer(),
+		ConfigExtensionEndpoint:   m.ConfigExtensionEndpoint.ValueStringPointer(),
+		ConfigExtensionExclusive:  m.ConfigExtensionExclusive.ValueBoolPointer(),
+		ConfigExtensionNetrc:      m.ConfigExtensionNetrc.ValueBoolPointer(),
+		RegistryExtensionEndpoint: m.RegistryExtensionEndpoint.ValueStringPointer(),
+		RegistryExtensionNetrc:    m.RegistryExtensionNetrc.ValueBoolPointer(),
+		SecretExtensionEndpoint:   m.SecretExtensionEndpoint.ValueStringPointer(),
+		SecretExtensionNetrc:      m.SecretExtensionNetrc.ValueBoolPointer(),
 	}
 
 	if visibility := m.Visibility.ValueStringPointer(); visibility != nil {
@@ -307,6 +338,7 @@ type repositorySecretResourceModelV1 struct {
 	RepositoryID types.Int64  `tfsdk:"repository_id"`
 	Name         types.String `tfsdk:"name"`
 	Value        types.String `tfsdk:"value"`
+	Note         types.String `tfsdk:"note"`
 	Images       types.Set    `tfsdk:"images"`
 	Events       types.Set    `tfsdk:"events"`
 }
@@ -317,6 +349,7 @@ func (m *repositorySecretResourceModelV1) setValues(ctx context.Context, secret 
 
 	m.ID = types.Int64Value(secret.ID)
 	m.Name = types.StringValue(secret.Name)
+	m.Note = types.StringValue(secret.Note)
 	m.Images, diags = types.SetValueFrom(ctx, types.StringType, secret.Images)
 	diagsRes.Append(diags...)
 	m.Events, diags = types.SetValueFrom(ctx, types.StringType, secret.Events)
@@ -334,6 +367,7 @@ func (m *repositorySecretResourceModelV1) toWoodpeckerModel(
 		ID:    m.ID.ValueInt64(),
 		Name:  m.Name.ValueString(),
 		Value: m.Value.ValueString(),
+		Note:  m.Note.ValueString(),
 	}
 	diags.Append(m.Images.ElementsAs(ctx, &secret.Images, true)...)
 	diags.Append(m.Events.ElementsAs(ctx, &secret.Events, false)...)
@@ -345,6 +379,7 @@ type repositorySecretDataSourceModel struct {
 	ID           types.Int64  `tfsdk:"id"`
 	RepositoryID types.Int64  `tfsdk:"repository_id"`
 	Name         types.String `tfsdk:"name"`
+	Note         types.String `tfsdk:"note"`
 	Images       types.Set    `tfsdk:"images"`
 	Events       types.Set    `tfsdk:"events"`
 }
@@ -355,6 +390,7 @@ func (m *repositorySecretDataSourceModel) setValues(ctx context.Context, secret 
 
 	m.ID = types.Int64Value(secret.ID)
 	m.Name = types.StringValue(secret.Name)
+	m.Note = types.StringValue(secret.Note)
 	m.Images, diags = types.SetValueFrom(ctx, types.StringType, secret.Images)
 	diagsRes.Append(diags...)
 	m.Events, diags = types.SetValueFrom(ctx, types.StringType, secret.Events)
@@ -371,9 +407,13 @@ type repositoryCronModel struct {
 	Schedule     types.String `tfsdk:"schedule"`
 	CreatedAt    types.Int64  `tfsdk:"created_at"`
 	Branch       types.String `tfsdk:"branch"`
+	Enabled      types.Bool   `tfsdk:"enabled"`
+	Variables    types.Map    `tfsdk:"variables"`
 }
 
-func (m *repositoryCronModel) setValues(_ context.Context, cron *woodpecker.Cron) diag.Diagnostics {
+func (m *repositoryCronModel) setValues(ctx context.Context, cron *woodpecker.Cron) diag.Diagnostics {
+	var diagsRes diag.Diagnostics
+
 	m.ID = types.Int64Value(cron.ID)
 	m.Name = types.StringValue(cron.Name)
 	m.RepositoryID = types.Int64Value(cron.RepoID)
@@ -381,10 +421,24 @@ func (m *repositoryCronModel) setValues(_ context.Context, cron *woodpecker.Cron
 	m.Schedule = types.StringValue(cron.Schedule)
 	m.CreatedAt = types.Int64Value(cron.Created)
 	m.Branch = types.StringValue(cron.Branch)
-	return nil
+	m.Enabled = types.BoolValue(cron.Enabled)
+
+	vars, diags := types.MapValueFrom(ctx, types.StringType, cron.Variables)
+	diagsRes.Append(diags...)
+	m.Variables = vars
+
+	return diagsRes
 }
 
-func (m *repositoryCronModel) toWoodpeckerModel(_ context.Context) (*woodpecker.Cron, diag.Diagnostics) {
+func (m *repositoryCronModel) toWoodpeckerModel(ctx context.Context) (*woodpecker.Cron, diag.Diagnostics) {
+	var diagsRes diag.Diagnostics
+
+	var variables map[string]string
+	if !m.Variables.IsNull() && !m.Variables.IsUnknown() {
+		diags := m.Variables.ElementsAs(ctx, &variables, false)
+		diagsRes.Append(diags...)
+	}
+
 	return &woodpecker.Cron{
 		ID:        m.ID.ValueInt64(),
 		Name:      m.Name.ValueString(),
@@ -393,7 +447,9 @@ func (m *repositoryCronModel) toWoodpeckerModel(_ context.Context) (*woodpecker.
 		Schedule:  m.Schedule.ValueString(),
 		Created:   m.CreatedAt.ValueInt64(),
 		Branch:    m.Branch.ValueString(),
-	}, nil
+		Enabled:   m.Enabled.ValueBool(),
+		Variables: variables,
+	}, diagsRes
 }
 
 type repositoryRegistryResourceModel struct {

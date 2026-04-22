@@ -38,6 +38,8 @@ resource "woodpecker_repository_cron" "test" {
 ### Optional
 
 - `branch` (String) the name of the branch (uses default branch if empty)
+- `enabled` (Boolean) whether the cron job is enabled (defaults to true on creation)
+- `variables` (Map of String) key-value pairs of variables injected into the pipeline when the cron triggers it
 
 ### Read-Only
 

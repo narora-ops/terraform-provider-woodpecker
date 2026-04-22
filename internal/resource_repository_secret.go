@@ -110,6 +110,14 @@ func (r *repositorySecretResource) Schema(_ context.Context, _ resource.SchemaRe
 					setplanmodifier.UseStateForUnknown(),
 				},
 			},
+			"note": schema.StringAttribute{
+				Optional:    true,
+				Computed:    true,
+				Description: "optional human-readable note describing the secret",
+				PlanModifiers: []planmodifier.String{
+					stringplanmodifier.UseStateForUnknown(),
+				},
+			},
 		},
 		Version: 1,
 	}

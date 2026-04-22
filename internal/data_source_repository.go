@@ -165,6 +165,34 @@ func (d *repositoryDataSource) Schema(
 				Description: "Plugins that get access to netrc credentials that can " +
 					"be used to clone repositories from the forge or push them into the forge.",
 			},
+			"config_extension_endpoint": schema.StringAttribute{
+				Computed:    true,
+				Description: "URL of an external service that generates or overrides the pipeline config at runtime.",
+			},
+			"config_extension_exclusive": schema.BoolAttribute{
+				Computed:    true,
+				Description: "When true, the config extension's response replaces the repo's pipeline config instead of augmenting it.",
+			},
+			"config_extension_netrc": schema.BoolAttribute{
+				Computed:    true,
+				Description: "When true, forge netrc credentials are forwarded to the config extension endpoint.",
+			},
+			"registry_extension_endpoint": schema.StringAttribute{
+				Computed:    true,
+				Description: "URL of an external service that resolves container registry credentials at runtime.",
+			},
+			"registry_extension_netrc": schema.BoolAttribute{
+				Computed:    true,
+				Description: "When true, forge netrc credentials are forwarded to the registry extension endpoint.",
+			},
+			"secret_extension_endpoint": schema.StringAttribute{
+				Computed:    true,
+				Description: "URL of an external service that resolves pipeline secrets at runtime.",
+			},
+			"secret_extension_netrc": schema.BoolAttribute{
+				Computed:    true,
+				Description: "When true, forge netrc credentials are forwarded to the secret extension endpoint.",
+			},
 		},
 	}
 }

@@ -70,6 +70,10 @@ func (d *repositorySecretDataSource) Schema(
 				Computed:    true,
 				Description: "list of Docker images for which this secret is available",
 			},
+			"note": schema.StringAttribute{
+				Computed:    true,
+				Description: "optional human-readable note describing the secret",
+			},
 		},
 	}
 }

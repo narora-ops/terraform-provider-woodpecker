@@ -32,3 +32,4 @@ data "woodpecker_org_secret" "test" {
 - `events` (Set of String) events for which the secret is available (push, tag, pull_request, pull_request_closed, deployment, cron, manual, release)
 - `id` (Number) the secret's id
 - `images` (Set of String) list of Docker images for which this secret is available
+- `note` (String) optional human-readable note describing the secret

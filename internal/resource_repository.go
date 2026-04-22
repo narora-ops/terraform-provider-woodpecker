@@ -289,6 +289,62 @@ func (r *repositoryResource) Schema(_ context.Context, _ resource.SchemaRequest,
 					setplanmodifier.UseStateForUnknown(),
 				},
 			},
+			"config_extension_endpoint": schema.StringAttribute{
+				Optional:    true,
+				Computed:    true,
+				Description: "URL of an external service that generates or overrides the pipeline config at runtime.",
+				PlanModifiers: []planmodifier.String{
+					stringplanmodifier.UseStateForUnknown(),
+				},
+			},
+			"config_extension_exclusive": schema.BoolAttribute{
+				Optional:    true,
+				Computed:    true,
+				Description: "When true, the config extension's response replaces the repo's pipeline config instead of augmenting it.",
+				PlanModifiers: []planmodifier.Bool{
+					boolplanmodifier.UseStateForUnknown(),
+				},
+			},
+			"config_extension_netrc": schema.BoolAttribute{
+				Optional:    true,
+				Computed:    true,
+				Description: "When true, forge netrc credentials are forwarded to the config extension endpoint.",
+				PlanModifiers: []planmodifier.Bool{
+					boolplanmodifier.UseStateForUnknown(),
+				},
+			},
+			"registry_extension_endpoint": schema.StringAttribute{
+				Optional:    true,
+				Computed:    true,
+				Description: "URL of an external service that resolves container registry credentials at runtime.",
+				PlanModifiers: []planmodifier.String{
+					stringplanmodifier.UseStateForUnknown(),
+				},
+			},
+			"registry_extension_netrc": schema.BoolAttribute{
+				Optional:    true,
+				Computed:    true,
+				Description: "When true, forge netrc credentials are forwarded to the registry extension endpoint.",
+				PlanModifiers: []planmodifier.Bool{
+					boolplanmodifier.UseStateForUnknown(),
+				},
+			},
+			"secret_extension_endpoint": schema.StringAttribute{
+				Optional:    true,
+				Computed:    true,
+				Description: "URL of an external service that resolves pipeline secrets at runtime.",
+				PlanModifiers: []planmodifier.String{
+					stringplanmodifier.UseStateForUnknown(),
+				},
+			},
+			"secret_extension_netrc": schema.BoolAttribute{
+				Optional:    true,
+				Computed:    true,
+				Description: "When true, forge netrc credentials are forwarded to the secret extension endpoint.",
+				PlanModifiers: []planmodifier.Bool{
+					boolplanmodifier.UseStateForUnknown(),
+				},
+			},
 		},
 	}
 }

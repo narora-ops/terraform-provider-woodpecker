@@ -38,6 +38,7 @@ resource "woodpecker_org_secret" "test" {
 ### Optional
 
 - `images` (Set of String) list of Docker images for which this secret is available, leave blank to allow all images
+- `note` (String) optional human-readable note describing the secret
 
 ### Read-Only
 

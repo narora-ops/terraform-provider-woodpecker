@@ -50,8 +50,29 @@ resource "woodpecker_repository_cron" "test_cron" {
 					resource.TestCheckResourceAttr("woodpecker_repository_cron.test_cron", "name", name),
 					resource.TestCheckResourceAttr("woodpecker_repository_cron.test_cron", "schedule", "@daily"),
 					resource.TestCheckResourceAttr("woodpecker_repository_cron.test_cron", "branch", ""),
+					resource.TestCheckResourceAttr("woodpecker_repository_cron.test_cron", "enabled", "true"),
 					resource.TestCheckResourceAttrSet("woodpecker_repository_cron.test_cron", "created_at"),
 					resource.TestCheckResourceAttrSet("woodpecker_repository_cron.test_cron", "creator_id"),
+				),
+			},
+			{ // set enabled=false + variables
+				Config: fmt.Sprintf(`
+resource "woodpecker_repository_cron" "test_cron" {
+	repository_id = %d
+	name = "%s"
+	schedule = "@daily"
+	enabled = false
+	variables = {
+		APP_NAME = "smartlookup"
+		ENV      = "qa"
+	}
+}
+`, repo.ID, name),
+				Check: resource.ComposeAggregateTestCheckFunc(
+					resource.TestCheckResourceAttr("woodpecker_repository_cron.test_cron", "enabled", "false"),
+					resource.TestCheckResourceAttr("woodpecker_repository_cron.test_cron", "variables.%", "2"),
+					resource.TestCheckResourceAttr("woodpecker_repository_cron.test_cron", "variables.APP_NAME", "smartlookup"),
+					resource.TestCheckResourceAttr("woodpecker_repository_cron.test_cron", "variables.ENV", "qa"),
 				),
 			},
 			{ // update cron

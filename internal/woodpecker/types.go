@@ -92,6 +92,13 @@ type (
 		Config                       string               `json:"config_file"`
 		CancelPreviousPipelineEvents []string             `json:"cancel_previous_pipeline_events"`
 		NetrcTrustedPlugins          []string             `json:"netrc_trusted"`
+		ConfigExtensionEndpoint      string               `json:"config_extension_endpoint"`
+		ConfigExtensionExclusive     bool                 `json:"config_extension_exclusive"`
+		ConfigExtensionNetrc         bool                 `json:"config_extension_netrc"`
+		RegistryExtensionEndpoint    string               `json:"registry_extension_endpoint"`
+		RegistryExtensionNetrc       bool                 `json:"registry_extension_netrc"`
+		SecretExtensionEndpoint      string               `json:"secret_extension_endpoint"`
+		SecretExtensionNetrc         bool                 `json:"secret_extension_netrc"`
 	}
 
 	TrustedConfigurationPatch struct {
@@ -112,6 +119,13 @@ type (
 		NetrcTrustedPlugins          []string                   `json:"netrc_trusted,omitempty"`
 		ApprovalAllowedUsers         []string                   `json:"approval_allowed_users,omitempty"`
 		Trusted                      *TrustedConfigurationPatch `json:"trusted,omitempty"`
+		ConfigExtensionEndpoint      *string                    `json:"config_extension_endpoint,omitempty"`
+		ConfigExtensionExclusive     *bool                      `json:"config_extension_exclusive,omitempty"`
+		ConfigExtensionNetrc         *bool                      `json:"config_extension_netrc,omitempty"`
+		RegistryExtensionEndpoint    *string                    `json:"registry_extension_endpoint,omitempty"`
+		RegistryExtensionNetrc       *bool                      `json:"registry_extension_netrc,omitempty"`
+		SecretExtensionEndpoint      *string                    `json:"secret_extension_endpoint,omitempty"`
+		SecretExtensionNetrc         *bool                      `json:"secret_extension_netrc,omitempty"`
 	}
 
 	PipelineError struct {
@@ -197,6 +211,7 @@ type (
 		RepoID int64    `json:"repo_id"`
 		Name   string   `json:"name"`
 		Value  string   `json:"value,omitempty"`
+		Note   string   `json:"note,omitempty"`
 		Images []string `json:"images"`
 		Events []string `json:"events"`
 	}
@@ -263,14 +278,16 @@ type (
 
 	// Cron is the JSON data of a cron job.
 	Cron struct {
-		ID        int64  `json:"id"`
-		Name      string `json:"name"`
-		RepoID    int64  `json:"repo_id"`
-		CreatorID int64  `json:"creator_id"`
-		NextExec  int64  `json:"next_exec"`
-		Schedule  string `json:"schedule"`
-		Created   int64  `json:"created"`
-		Branch    string `json:"branch"`
+		ID        int64             `json:"id"`
+		Name      string            `json:"name"`
+		RepoID    int64             `json:"repo_id"`
+		CreatorID int64             `json:"creator_id"`
+		NextExec  int64             `json:"next_exec"`
+		Schedule  string            `json:"schedule"`
+		Created   int64             `json:"created"`
+		Branch    string            `json:"branch"`
+		Enabled   bool              `json:"enabled"`
+		Variables map[string]string `json:"variables,omitempty"`
 	}
 
 	// PipelineOptions is the JSON data for creating a new pipeline.

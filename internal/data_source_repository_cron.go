@@ -7,6 +7,7 @@ import (
 	"github.com/Kichiyaki/terraform-provider-woodpecker/internal/woodpecker"
 	"github.com/hashicorp/terraform-plugin-framework/datasource"
 	"github.com/hashicorp/terraform-plugin-framework/datasource/schema"
+	"github.com/hashicorp/terraform-plugin-framework/types"
 )
 
 type repositoryCronDataSource struct {
@@ -63,6 +64,15 @@ func (d *repositoryCronDataSource) Schema(
 			"created_at": schema.Int64Attribute{
 				Computed:    true,
 				Description: "date the cron job was created",
+			},
+			"enabled": schema.BoolAttribute{
+				Computed:    true,
+				Description: "whether the cron job is enabled",
+			},
+			"variables": schema.MapAttribute{
+				ElementType: types.StringType,
+				Computed:    true,
+				Description: "key-value pairs of variables injected into the pipeline when the cron triggers it",
 			},
 		},
 	}
